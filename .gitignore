@@ -1,2 +1,20 @@
-node_modules
-__pycache__
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Student data and uploaded files
+uploads/
+*.xlsx
+*.xls
+
+# Python editor files
+.vscode/
