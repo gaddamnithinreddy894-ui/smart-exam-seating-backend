@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.core.database import Base, engine
 
-# Models: register tables with SQLAlchemy
+# Models
 from app.models.result import Result
 from app.models.student_result import StudentResult
 from app.models.student_activity import StudentActivity
@@ -52,6 +52,9 @@ app.add_middleware(
 # Static uploads directory
 BASE_DIR = Path(__file__).resolve().parent
 UPLOADS_DIR = BASE_DIR / "uploads"
+
+# Create directory if it does not exist
+UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 app.mount(
     "/uploads",
