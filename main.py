@@ -50,12 +50,15 @@ app.add_middleware(
 
 
 # Static uploads directory
-BASE_DIR = Path(__file__).resolve().parent
-UPLOADS_DIR = BASE_DIR / "uploads"
-
-# Create directory if it does not exist
+# Static uploads directory for Vercel
+UPLOADS_DIR = Path("/tmp/uploads")
 UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
+app.mount(
+    "/uploads",
+    StaticFiles(directory=str(UPLOADS_DIR)),
+    name="uploads"
+)
 app.mount(
     "/uploads",
     StaticFiles(directory=str(UPLOADS_DIR)),
